@@ -101,6 +101,44 @@
     .row { grid-template-columns: 40px 1fr; grid-template-areas: "icon title" "icon desc" "icon tag"; }
     .row .num { display: none; }
   }
+
+  .nav .links a.pdf { color: #2e6fb0; }
+
+  /* ---- Print / PDF (A4). Links stay clickable in the generated PDF. ---- */
+  @page { size: A4; margin: 14mm 14mm 14mm; }
+  @media print {
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; animation: none !important; transition: none !important; }
+    body { background: #fff; }
+    .wrap { max-width: none; overflow: visible; }
+    .nav { padding: 0 0 10px; }
+    .nav .links a[href^="#"], .nav .links a.pdf { display: none; }
+    .hero { padding: 30px 0 26px; }
+    .hero h1 { font-size: 76px; }
+    .hero p { font-size: 19px; margin-top: 20px; }
+    .hero img { width: 150px; top: 10px; right: 0; }
+    .about, .writing { grid-template-columns: 130px 1fr; gap: 24px; padding: 24px 0; background: none; }
+    .about p { font-size: 17px; }
+    .section { padding: 26px 0 12px; }
+    .section-head { margin-bottom: 10px; break-after: avoid; }
+    .section-head h2 { font-size: 26px; }
+    .row { grid-template-columns: 40px 34px 1fr 200px 72px; gap: 14px; padding: 10px 4px; break-inside: avoid; }
+    .row .icon { width: 38px; height: 38px; border-radius: 10px; }
+    .row .icon svg { width: 20px; height: 20px; }
+    .row .title { font-size: 19px; }
+    .row .desc { font-size: 11.5px; }
+    .row .tag, .row .num { font-size: 10px; }
+    /* Print the address under each project, for readers of a paper copy. */
+    .row[href^="http"]::after { content: attr(href); grid-column: 3 / -1; margin-top: -8px; font-family: 'Space Mono', monospace; font-size: 9.5px; color: #8a94a0; }
+    .row[href^="#LINK"]::after { content: "In preparation"; grid-column: 3 / -1; margin-top: -8px; font-family: 'Space Mono', monospace; font-size: 9.5px; color: #b0a898; }
+    .writing-card .title { font-size: 24px; }
+    .writing-card .subtitle { font-size: 15px; }
+    .writing-card .icon { width: 54px; height: 54px; }
+    .contact { padding: 34px 36px; margin-top: 18px; break-inside: avoid; border-radius: 6px; }
+    .contact h2 { font-size: 34px; }
+    .contact a.email { font-size: 17px; margin-top: 18px; }
+    .contact img { width: 150px; right: -10px; bottom: -20px; }
+    .footer { padding: 14px 0 0; }
+  }
 </style>
 </head>
 <body>
@@ -116,6 +154,7 @@
       <a href="#contact">Contact</a>
       <a href="https://github.com/Andres38Alvarez" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/andr%C3%A9s-alvarez-02b63150/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="pdf" href="Andres_Alvarez_Portfolio.pdf" download>PDF ↓</a>
     </div>
   </div>
 
@@ -216,7 +255,7 @@
       <span class="tag">Web app</span>
     </a>
     <div style="margin: -10px 0 14px; padding-left: 20px;">
-      <a href="papers/Raum-Klima-IoT-Environmental-Monitoring.docx" target="_blank" rel="noopener" style="font-size: 12px; color: #6b7684;">Read the original hardware project report &rarr;</a>
+      <a href="https://andres38alvarez.github.io/papers/Raum-Klima-IoT-Environmental-Monitoring.docx" target="_blank" rel="noopener" style="font-size: 12px; color: #6b7684;">Read the original hardware project report &rarr;</a>
     </div>
 
     <a class="row green" href="#LINK-institutions" target="_blank" rel="noopener">

@@ -16,7 +16,7 @@
     [HECHO] Ex Magazine -> https://www.ex-mag.website/art-miguelalejandro
     [HECHO] Art Nexa (ahora "Nexarte — Art Opportunities") -> https://nexarte-art-opportunities.vercel.app/
     [HECHO] Raum Klima -> https://raum-klima-v2.vercel.app/ (+ link secundario al paper original en papers/)
-    #LINK-institutions                -> URL de Institutions
+    [HECHO] Institutions -> sección propia con 4 logos (BAdW, CAC Quito, Artecubano, Danish Arts Foundation)
     #LINK-github                      -> URL de tu perfil de GitHub (nav / contacto)
     #LINK-linkedin                    -> URL de tu perfil de LinkedIn (nav / contacto)
 
@@ -92,6 +92,17 @@
   .contact .socials a:hover { color: #fff; }
   .contact img { position: absolute; right: -30px; bottom: -40px; width: 250px; height: auto; opacity: 0.92; animation: floaty 10s ease-in-out infinite; pointer-events: none; }
 
+  .inst-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid #eae4d8; border-bottom: 1px solid #eae4d8; margin-bottom: 26px; }
+  .inst { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 30px 18px 24px; color: inherit; text-decoration: none; border-left: 1px solid #eae4d8; transition: background .2s; }
+  .inst:first-child { border-left: 0; }
+  .inst:hover { background: #fff; }
+  .inst .logo { height: 96px; width: 100%; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+  .inst .logo img { max-height: 92px; max-width: 78%; width: auto; height: auto; transition: transform .3s; }
+  .inst .logo img.wide { max-width: 96%; max-height: 58px; }
+  .inst:hover .logo img { transform: scale(1.04); }
+  .inst .name { font-family: 'Newsreader', serif; font-size: 18px; font-weight: 500; color: #20262b; line-height: 1.25; }
+  .inst .place { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #a09a8c; }
+
   .footer { padding: 24px 60px; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #a09a8c; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
   @media (max-width: 720px) {
@@ -100,6 +111,9 @@
     .about, .writing { grid-template-columns: 1fr; }
     .row { grid-template-columns: 40px 1fr; grid-template-areas: "icon title" "icon desc" "icon tag"; }
     .row .num { display: none; }
+    .inst-grid { grid-template-columns: 1fr 1fr; }
+    .inst:nth-child(3) { border-left: 0; }
+    .inst:nth-child(n+3) { border-top: 1px solid #eae4d8; }
   }
 
   .nav .links a.pdf { color: #2e6fb0; }
@@ -138,6 +152,13 @@
     .contact a.email { font-size: 17px; margin-top: 18px; }
     .contact img { width: 150px; right: -10px; bottom: -20px; }
     .footer { padding: 14px 0 0; }
+    .institutions { break-inside: avoid; }
+    .inst { padding: 14px 8px 12px; gap: 3px; }
+    .inst .logo { height: 58px; margin-bottom: 6px; }
+    .inst .logo img { max-height: 56px; }
+    .inst .logo img.wide { max-height: 36px; }
+    .inst .name { font-size: 13px; }
+    .inst .place { font-size: 9px; }
   }
 </style>
 </head>
@@ -151,6 +172,7 @@
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#writing">Writing</a>
+      <a href="#institutions">Institutions</a>
       <a href="#contact">Contact</a>
       <a href="https://github.com/Andres38Alvarez" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/andr%C3%A9s-alvarez-02b63150/" target="_blank" rel="noopener">LinkedIn</a>
@@ -228,7 +250,7 @@
   <div class="section">
     <div class="section-head">
       <h2>Developer Projects</h2>
-      <span>02 — 10</span>
+      <span>02 — 04</span>
     </div>
 
     <a class="row green" href="https://github.com/Andres38Alvarez/portfolio-watchdog" target="_blank" rel="noopener">
@@ -258,13 +280,36 @@
       <a href="https://andres38alvarez.github.io/papers/Raum-Klima-IoT-Environmental-Monitoring.docx" target="_blank" rel="noopener" style="font-size: 12px; color: #6b7684;">Read the original hardware project report &rarr;</a>
     </div>
 
-    <a class="row green" href="#LINK-institutions" target="_blank" rel="noopener">
-      <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3f8a63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"></line><line x1="6" x2="6" y1="18" y2="11"></line><line x1="10" x2="10" y1="18" y2="11"></line><line x1="14" x2="14" y1="18" y2="11"></line><line x1="18" x2="18" y1="18" y2="11"></line><polygon points="12 2 20 7 4 7"></polygon></svg></div>
-      <span class="num">10</span>
-      <span class="title">Institutions</span>
-      <span class="desc">Directory of partner cultural institutions.</span>
-      <span class="tag">Directory</span>
-    </a>
+  </div>
+
+  <!-- institutions -->
+  <div class="section institutions" id="institutions">
+    <div class="section-head">
+      <h2>Institutions</h2>
+      <span>Collaborations &amp; programmes</span>
+    </div>
+    <div class="inst-grid">
+      <a class="inst" href="https://badw.de/akademie" target="_blank" rel="noopener">
+        <span class="logo"><img src="assets/institutions/badw.png" alt="Bayerische Akademie der Wissenschaften" class="wide"></span>
+        <span class="name">Bayerische Akademie der Wissenschaften</span>
+        <span class="place">München</span>
+      </a>
+      <a class="inst" href="https://fundacionmuseosquito.gob.ec/Agendas%20PDF/2026/Diciembre/cac_agenda_diciembre-copia.pdf" target="_blank" rel="noopener">
+        <span class="logo"><img src="assets/institutions/cac-quito.png" alt="Centro de Arte Contemporáneo"></span>
+        <span class="name">Centro de Arte Contemporáneo</span>
+        <span class="place">Quito</span>
+      </a>
+      <a class="inst" href="https://www.facebook.com/ArtecubanoEdiciones" target="_blank" rel="noopener">
+        <span class="logo"><img src="assets/institutions/artecubano.png" alt="Artecubano Ediciones"></span>
+        <span class="name">Artecubano Ediciones</span>
+        <span class="place">La Habana</span>
+      </a>
+      <a class="inst" href="https://www.kunst.dk/english/funding-programmes" target="_blank" rel="noopener">
+        <span class="logo"><img src="assets/institutions/danish-arts-foundation.png" alt="Danish Arts Foundation"></span>
+        <span class="name">Danish Arts Foundation</span>
+        <span class="place">København</span>
+      </a>
+    </div>
   </div>
 
   <!-- contact -->
